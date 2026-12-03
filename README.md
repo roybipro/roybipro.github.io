@@ -21,8 +21,10 @@ Next.js exports a static site to `out/`. GitHub Actions builds and deploys that 
 
 ## Recent work
 
+- [ScholarRAG](https://github.com/roybipro/scholarrag) — research-paper RAG assistant with cited answers, faithfulness checking and an evaluation harness (thesis project).
+- [DaamKhoj](https://github.com/roybipro/daamkhoj-price-comparison) — price comparison across 37 Bangladeshi online shops, with Bangla search and an MCP server. [Live site](https://daamkhoj.onrender.com).
 - [CareerLab](https://github.com/roybipro/careerlab) — career and research tracking workspace. [Live demo](https://careerlab-opal.vercel.app).
-- [DaamKhoj](https://github.com/roybipro/daamkhoj-price-comparison) — Bangladeshi online shop comparison prototype. The repository labels its current prices and trust values as sample data.
+- [AI PR Reviewer](https://github.com/roybipro/ai-pr-reviewer) — GitHub App that reviews pull requests (in progress).
 - [FluentUp](https://github.com/roybipro/fluentup) — English-learning mobile app and API for structured practice and AI tutoring.
 
 Update project details in `app/page.tsx`, visual styles in `app/globals.css`, and portfolio images in `public/images/`.

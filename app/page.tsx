@@ -84,6 +84,47 @@ function ProjectThumbnail({ kind }: { kind: (typeof projects)[number]["thumbnail
     );
   }
 
+  if (kind === "scholarrag") {
+    return (
+      <div className="project-visual window-preview" role="img" aria-label="Illustrative ScholarRAG cited answer preview">
+        <div className="preview-window-bar"><i /><i /><i /><span>ScholarRAG · ask your papers</span></div>
+        <div className="window-preview-body">
+          <span className="preview-eyebrow">CITED ANSWER</span>
+          <p className="rag-answer">Hybrid retrieval improves recall over dense-only search <b>[1]</b>, especially for exact terms <b>[2]</b>.</p>
+          <div className="rag-checks"><span><i className="fa-solid fa-check" aria-hidden="true" /> 2 / 2 claims supported</span><span>p. 4 · p. 7</span></div>
+        </div>
+        <span className="thumbnail-caption">Illustrative preview · not an app screenshot</span>
+      </div>
+    );
+  }
+
+  if (kind === "daamkhoj") {
+    return (
+      <div className="project-visual window-preview" role="img" aria-label="Illustrative DaamKhoj price comparison preview">
+        <div className="preview-window-bar"><i /><i /><i /><span>DaamKhoj · দামখোঁজ</span></div>
+        <div className="window-preview-body">
+          <div className="faculty-search"><i className="fa-solid fa-magnifying-glass" aria-hidden="true" /><span>আইফোন ১৫ → iPhone 15</span></div>
+          <div className="faculty-index-row"><strong>Shop A</strong><span>cheapest</span></div>
+          <div className="faculty-index-row"><strong>Shop B</strong><span>compared like-for-like</span></div>
+        </div>
+        <span className="thumbnail-caption">Illustrative preview · no real prices shown</span>
+      </div>
+    );
+  }
+
+  if (kind === "pr-reviewer") {
+    return (
+      <div className="project-visual window-preview" role="img" aria-label="Illustrative AI pull request review comment preview">
+        <div className="preview-window-bar"><i /><i /><i /><span>Pull request · Files changed</span></div>
+        <div className="window-preview-body">
+          <code className="diff-line diff-add">+ const user = await db.find(id);</code>
+          <div className="news-prediction"><span>REVIEW BOT</span><strong>Possible null: handle a missing user</strong></div>
+        </div>
+        <span className="thumbnail-caption">Illustrative preview · in development</span>
+      </div>
+    );
+  }
+
   if (kind === "fake-news") {
     return (
       <div className="project-visual fake-news-preview" role="img" aria-label="Illustrative Bangla news classification preview">
@@ -244,7 +285,7 @@ export default function Home() {
             <p className="intro hero-enter hero-enter-one">Hello, my name is</p>
             <h1 className="hero-enter hero-enter-two">Roy Bipro</h1>
             <h2 className="hero-enter hero-enter-three">Full-Stack Developer<br /><span className="hero-role-secondary">AI/ML Researcher</span></h2>
-            <p className="description hero-enter hero-enter-four">I build practical software products and explore intelligent solutions through machine learning, natural language processing, and modern web technologies.</p>
+            <p className="description hero-enter hero-enter-four">I build practical software products and explore intelligent solutions through machine learning, retrieval-augmented generation, natural language processing, and modern web technologies.</p>
             <div className="hero-ctas hero-enter hero-enter-five">
               <a className="btn" href="#projects">View projects <i className="fa-solid fa-arrow-down-right-from-square" aria-hidden="true" /></a>
               <a className="btn btn-outline" href="#research">Research &amp; publications <i className="fa-solid fa-arrow-down" aria-hidden="true" /></a>
@@ -314,7 +355,7 @@ export default function Home() {
             {projects.map((project, index) => <article className="project-card" key={project.slug}>
               <ProjectThumbnail kind={project.thumbnail} />
               <div className="project-info-row">
-                <h3>{project.name}</h3>
+                <h3>{project.name}{project.status && <span className="project-status">{project.status}</span>}</h3>
                 <div className="project-meta-icons">
                   {project.demo && <a className="project-demo-link" href={project.demo} target="_blank" rel="noreferrer" aria-label={`Open ${project.name} live demo`} title="Live demo"><i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" /></a>}
                   <a href={project.github} target="_blank" rel="noreferrer" aria-label={`Open ${project.name} repository`} title="GitHub repository"><i className="fa-brands fa-github" aria-hidden="true" /></a>
