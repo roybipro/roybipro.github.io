@@ -62,6 +62,9 @@ export const homeJsonLd = {
         "https://www.instagram.com/bipro.raw/",
         "https://x.com/roy_bipro_",
         "https://roybipro.blogspot.com/",
+        "https://www.kaggle.com/roybipro",
+        "https://stackoverflow.com/users/23432146/bipro-roy",
+        "https://www.youtube.com/@bipro_raw",
       ],
     },
     ...publications.map((publication) => ({
