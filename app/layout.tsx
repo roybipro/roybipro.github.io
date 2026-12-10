@@ -1,25 +1,29 @@
 import type { Metadata } from "next";
+import { alternateName, personName, profileDescription, siteUrl } from "./seo";
 import "./globals.css";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const title = `${personName} (${alternateName}) | Full-Stack Developer & AI/ML Researcher`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://roybipro.github.io/portfolio/"),
-  title: "Roy Bipro | Full-Stack Developer & AI/ML Researcher",
-  description:
-    "Roy Bipro builds practical software products and explores machine learning, natural language processing, and intelligent systems.",
+  metadataBase: new URL(`${siteUrl}/`),
+  title,
+  description: profileDescription,
   icons: { icon: `${basePath}/images/favicon.png` },
   alternates: { canonical: "/" },
+  authors: [{ name: personName, url: `${siteUrl}/` }],
   openGraph: {
-    title: "Roy Bipro | Full-Stack Developer & AI/ML Researcher",
-    description: "Practical software products and research in machine learning and language technologies.",
+    title,
+    description: profileDescription,
     type: "website",
-    images: [{ url: "images/my-photo.jpg", width: 3406, height: 4541, alt: "Roy Bipro" }],
+    url: "/",
+    siteName: personName,
+    images: [{ url: "images/my-photo.jpg", width: 1200, height: 1600, alt: "Roy Bipro (Bipro Roy)" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Roy Bipro | Full-Stack Developer & AI/ML Researcher",
-    description: "Software products, machine learning, NLP, and intelligent systems.",
+    title,
+    description: profileDescription,
     images: ["images/my-photo.jpg"],
   },
 };

@@ -2,8 +2,10 @@
 
 import Image from "next/image";
 import { FormEvent, useEffect, useRef, useState } from "react";
+import JsonLd from "./components/JsonLd";
 import ParticleNetwork from "./components/ParticleNetwork";
 import { navItems, projects, publications, skills } from "./data";
+import { homeJsonLd } from "./seo";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -261,6 +263,7 @@ export default function Home() {
 
   return (
     <>
+      <JsonLd data={homeJsonLd} />
       <ParticleNetwork />
       <header className="navbar">
         <div className="navbar-inner">
@@ -284,6 +287,7 @@ export default function Home() {
           <div className="hero-left">
             <p className="intro hero-enter hero-enter-one">Hello, my name is</p>
             <h1 className="hero-enter hero-enter-two">Roy Bipro</h1>
+            <p className="hero-aka hero-enter hero-enter-two">Also known as Bipro Roy</p>
             <h2 className="hero-enter hero-enter-three">Full-Stack Developer<br /><span className="hero-role-secondary">AI/ML Researcher</span></h2>
             <p className="description hero-enter hero-enter-four">I build practical software products and explore intelligent solutions through machine learning, retrieval-augmented generation, natural language processing, and modern web technologies.</p>
             <div className="hero-ctas hero-enter hero-enter-five">
@@ -297,7 +301,7 @@ export default function Home() {
             </div>
           </div>
           <div className="hero-right hero-enter hero-enter-four">
-            <Image className="avatar" src={`${basePath}/images/avatar.png`} alt="Roy Bipro avatar" width={490} height={735} priority />
+            <Image className="avatar" src={`${basePath}/images/avatar.webp`} alt="Roy Bipro avatar" width={490} height={735} priority />
             <div className="hero-image-note"><span className="tiny-pulse" /> Building software · exploring intelligent systems</div>
           </div>
           <div className="social" aria-label="Social links">
@@ -310,11 +314,11 @@ export default function Home() {
         </section>
 
         <section id="about" aria-labelledby="about-title" className="scroll-reveal">
-          <h2 className="section-title" id="about-title">Who am I?</h2>
+          <h2 className="section-title" id="about-title">Who is Roy Bipro?</h2>
           <div className="about-container">
-            <div className="about-left"><Image src={`${basePath}/images/my-photo.jpg`} alt="Roy Bipro" className="about-image" width={320} height={400} /></div>
+            <div className="about-left"><Image src={`${basePath}/images/my-photo.jpg`} alt="Roy Bipro (Bipro Roy)" className="about-image" width={320} height={400} /></div>
             <div className="about-right">
-              <p className="about-description">I’m Roy Bipro, an undergraduate Computer Science student at American International University-Bangladesh (AIUB). I enjoy building full-stack software, exploring artificial intelligence and machine learning, and learning how research can turn into useful systems. My long-term goal is to pursue advanced research in NLP and intelligent systems.</p>
+              <p className="about-description">I’m Roy Bipro, also known as Bipro Roy, a full-stack developer and AI/ML researcher from Bangladesh. I’m an undergraduate Computer Science student at American International University-Bangladesh (AIUB), and I created DaamKhoj, CareerLab and ScholarRAG. I enjoy building full-stack software, exploring artificial intelligence and machine learning, and learning how research can turn into useful systems. My long-term goal is to pursue advanced research in NLP and intelligent systems.</p>
               <p className="about-intro">Education &amp; achievements</p>
               <div className="education-item">
                 <h3>B.Sc. in Computer Science</h3>
@@ -371,6 +375,7 @@ export default function Home() {
                   <h4>What it includes</h4>
                   <ul>{project.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
                   <p className="case-stack"><strong>Stack:</strong> {project.stack.join(" · ")}</p>
+                  <p><a className="project-page-link" href={`${basePath}/projects/${project.slug}`}>Read more about {project.name}</a></p>
                 </div>
               </details>
               {index === 0 && <span className="project-number" aria-hidden="true">01</span>}
@@ -383,7 +388,7 @@ export default function Home() {
           <div className="publication-list">
             {publications.map((publication) => <article className="publication-item" key={publication.title}>
               <h3>{publication.title}</h3>
-              <p>{publication.venue}</p>
+              <p>{publication.venue} · Published as {publication.authorName}</p>
               <a href={publication.url} target="_blank" rel="noreferrer">{publication.linkLabel} <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" /></a>
             </article>)}
           </div>

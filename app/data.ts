@@ -150,12 +150,14 @@ export const publications = [
     venue: "2026 IEEE Region 10 Symposium (TENSYMP 2026)",
     url: "https://ieeexplore.ieee.org/document/11704037",
     linkLabel: "IEEE Xplore",
+    authorName: "Bipro Roy",
   },
   {
     title: "AI for Stock Market Forecasting in Emerging Economies",
     venue: "7th International Conference on Integrated Sciences (ICIS 2025) · Dhaka, Bangladesh",
     url: "https://aiub.edu/Files/student-research/AI_for_Stock_Market_Forecasting_in_Emerging_Economies.html",
     linkLabel: "AIUB research page",
+    authorName: "Roy Bipro",
   },
 ];
 
