@@ -17,7 +17,7 @@ Open <http://localhost:3000>.
 npm run build
 ```
 
-Next.js exports a static site to `out/`. GitHub Actions builds and deploys that folder to GitHub Pages. The workflow configures `/portfolio` as the base path for the repository site.
+Next.js exports a static site to `out/`. GitHub Actions builds and deploys that folder to GitHub Pages. It is served from the root of `roybipro.github.io`; `scripts/portfolio-redirects.mjs` adds redirect pages so old `/portfolio/...` links still work.
 
 ## Recent work
 

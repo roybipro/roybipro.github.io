@@ -1,6 +1,6 @@
 import { projects, publications, type PortfolioProject } from "./data";
 
-export const siteUrl = "https://roybipro.github.io/portfolio";
+export const siteUrl = "https://roybipro.github.io";
 export const personName = "Roy Bipro";
 export const alternateName = "Bipro Roy";
 
