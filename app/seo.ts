@@ -65,6 +65,7 @@ export const homeJsonLd = {
         "https://www.kaggle.com/roybipro",
         "https://stackoverflow.com/users/23432146/bipro-roy",
         "https://www.youtube.com/@bipro_raw",
+        "https://www.youtube.com/@bi.pro.w",
       ],
     },
     ...publications.map((publication) => ({

@@ -28,6 +28,7 @@ export function GET() {
     "- [DEV Community](https://dev.to/roybipro)",
     "- [X](https://x.com/roy_bipro_)",
     "- [YouTube](https://www.youtube.com/@bipro_raw)",
+    "- [YouTube (bipro.exit())](https://www.youtube.com/@bi.pro.w)",
     "",
     "## Publications",
     "",
