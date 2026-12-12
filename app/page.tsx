@@ -114,6 +114,34 @@ function ProjectThumbnail({ kind }: { kind: (typeof projects)[number]["thumbnail
     );
   }
 
+  if (kind === "resume-tailor") {
+    return (
+      <div className="project-visual window-preview" role="img" aria-label="Illustrative Resume Tailor verified bullet preview">
+        <div className="preview-window-bar"><i /><i /><i /><span>Resume Tailor · review &amp; verify</span></div>
+        <div className="window-preview-body">
+          <span className="preview-eyebrow">TAILORED BULLET</span>
+          <p className="rag-answer">Built a FastAPI service with PostgreSQL and CI tests <b>[profile 3.2]</b>.</p>
+          <div className="rag-checks"><span><i className="fa-solid fa-check" aria-hidden="true" /> Traced to your profile</span><span>ATS-ready PDF</span></div>
+        </div>
+        <span className="thumbnail-caption">Illustrative preview · not an app screenshot</span>
+      </div>
+    );
+  }
+
+  if (kind === "factory-interlock") {
+    return (
+      <div className="project-visual window-preview" role="img" aria-label="Illustrative Factory Interlock operator console preview">
+        <div className="preview-window-bar"><i /><i /><i /><span>Operator console · junction-a</span></div>
+        <div className="window-preview-body">
+          <div className="faculty-index-row"><strong>NS · GREEN</strong><span>PLC confirmed</span></div>
+          <div className="faculty-index-row"><strong>EW · RED</strong><span>2 trucks queued</span></div>
+          <div className="news-prediction"><span>MODE</span><strong>AUTOMATIC · invariants hold</strong></div>
+        </div>
+        <span className="thumbnail-caption">Illustrative preview · not an app screenshot</span>
+      </div>
+    );
+  }
+
   if (kind === "pr-reviewer") {
     return (
       <div className="project-visual window-preview" role="img" aria-label="Illustrative AI pull request review comment preview">

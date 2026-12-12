@@ -22,6 +22,8 @@ Next.js exports a static site to `out/`. GitHub Actions builds and deploys that 
 ## Recent work
 
 - [ScholarRAG](https://github.com/roybipro/scholarrag) — research-paper RAG assistant with cited answers, faithfulness checking and an evaluation harness (thesis project).
+- [Resume Tailor](https://github.com/roybipro/resume-tailor) — tailors an ATS-friendly resume to a job description, with every bullet traced to a verified profile (beta).
+- [Factory Interlock](https://github.com/roybipro/factory-interlock) — safety interlock backend and live operator console for factory junctions. [Live demo](https://factory-interlock.vercel.app).
 - [DaamKhoj](https://github.com/roybipro/daamkhoj-price-comparison) — price comparison across 37 Bangladeshi online shops, with Bangla search and an MCP server. [Live site](https://daamkhoj.onrender.com).
 - [CareerLab](https://github.com/roybipro/careerlab) — career and research tracking workspace. [Live demo](https://careerlab-opal.vercel.app).
 - [AI PR Reviewer](https://github.com/roybipro/ai-pr-reviewer) — GitHub App that reviews pull requests (in progress).

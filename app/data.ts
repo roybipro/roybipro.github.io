@@ -7,7 +7,7 @@ export type PortfolioProject = {
   features: string[];
   github: string;
   demo?: string;
-  thumbnail: "careerlab" | "fluentup" | "fake-news" | "faculty-data" | "scholarrag" | "daamkhoj" | "pr-reviewer";
+  thumbnail: "careerlab" | "fluentup" | "fake-news" | "faculty-data" | "scholarrag" | "daamkhoj" | "pr-reviewer" | "resume-tailor" | "factory-interlock";
   status?: string;
   stack: string[];
 };
@@ -24,6 +24,7 @@ export const projects: PortfolioProject[] = [
       "Dense, hybrid and reranked retrieval with tag, section and paper filters",
       "Inline [n] citations, with every claim checked by an LLM judge and an NLI faithfulness checker",
       "Evaluation harness for recall@k, faithfulness, parameter sweeps, ablations and error analysis",
+      "Cited paper summaries and side-by-side paper comparison, both faithfulness-checked",
       "Streaming REST API and a web chat with source viewer and paper library",
       "Runs on a local Ollama model or free hosted LLM providers",
     ],
@@ -31,6 +32,44 @@ export const projects: PortfolioProject[] = [
     thumbnail: "scholarrag",
     status: "Thesis project",
     stack: ["Python", "BGE embeddings", "FAISS", "FastAPI (SSE)", "Next.js", "Ollama / hosted LLMs"],
+  },
+  {
+    slug: "resume-tailor",
+    name: "Resume Tailor",
+    subtitle: "Job-specific, ATS-friendly resumes with no invented claims.",
+    description: "A local-first app that tailors a resume to a pasted job description from a verified master profile. Every output bullet cites the profile bullet it came from, and anything that cannot be traced back is reverted or flagged.",
+    tags: ["Python", "FastAPI", "PostgreSQL", "pgvector", "LLMs"],
+    features: [
+      "Analyzes a job description and matches it against a versioned master profile",
+      "Traceable bullets: an NLI verifier reverts or flags any claim the profile does not support",
+      "Typst PDF export, a review-and-verify screen, cover letters and an application tracker",
+      "Chrome (Manifest V3) extension that sends the job posting on the current page to the app",
+      "Uploads and sensitive database columns encrypted at rest with Fernet, with key rotation",
+      "Evaluated on a 20-job synthetic corpus; 90% backend coverage required in CI",
+    ],
+    github: "https://github.com/roybipro/resume-tailor",
+    thumbnail: "resume-tailor",
+    status: "Beta",
+    stack: ["Python", "FastAPI", "PostgreSQL + pgvector", "Typst", "React", "Chrome extension", "Claude / Ollama"],
+  },
+  {
+    slug: "factory-interlock",
+    name: "Factory Interlock",
+    subtitle: "Safety interlock and operator console for shared factory corridors.",
+    description: "An event-driven backend and live operator console that controls junctions where forklifts, AGVs, trucks and emergency vehicles cross, through a simulated PLC with hard safety invariants.",
+    tags: ["TypeScript", "Node.js", "Next.js", "SQLite", "SSE"],
+    features: [
+      "Pure, deterministic state machine: conflicting greens are impossible and clearance is never skipped",
+      "One single-writer actor per junction, with optimistic locking and telemetry de-duplication",
+      "Priority scoring with starvation protection, emergency pre-emption and manual overrides",
+      "Tracks desired versus PLC-confirmed signals; ACK timeouts degrade and offline fails safe",
+      "Crash recovery from SQLite and a live React console over Server-Sent Events",
+      "41 backend tests, including a 3,000-step invariant fuzz test, plus 14 frontend tests",
+    ],
+    github: "https://github.com/roybipro/factory-interlock",
+    demo: "https://factory-interlock.vercel.app",
+    thumbnail: "factory-interlock",
+    stack: ["TypeScript", "Express 5 + zod", "node:sqlite", "Server-Sent Events", "Next.js 16 / React 19", "Vitest"],
   },
   {
     slug: "daamkhoj",
@@ -42,7 +81,8 @@ export const projects: PortfolioProject[] = [
       "About 147,000 prices from 37 shops, crawled twice a day from shop sitemaps",
       "Instant search with suggestions, spelling correction and Bangla queries",
       "Like-for-like matching so different variants and accessories are never compared",
-      "Daily price history, saved products, and a PC builder that picks compatible in-stock parts",
+      "Daily price history and saved products, with no account needed",
+      "\"Build me a PC\": a budget and a use give compatible in-stock parts from real prices",
       "MCP server so AI agents can ask which shop is cheapest",
     ],
     github: "https://github.com/roybipro/daamkhoj-price-comparison",
@@ -62,20 +102,24 @@ export const projects: PortfolioProject[] = [
       "SM-2 spaced repetition schedules vocabulary review from recall performance",
       "Gemini conversation, grammar feedback, and IELTS answer evaluation with rule-based fallbacks",
       "Progress dashboard for XP, streaks, lessons, and achievements",
+      "Supabase Auth with strict token verification and row-level security",
     ],
     github: "https://github.com/roybipro/fluentup",
     thumbnail: "fluentup",
-    stack: ["React Native / Expo", "TypeScript", "FastAPI", "PostgreSQL", "Gemini API"],
+    stack: ["React Native / Expo", "TypeScript", "FastAPI", "Supabase (PostgreSQL + Auth)", "Gemini API"],
   },
   {
     slug: "careerlab",
     name: "CareerLab",
     subtitle: "Career and research opportunities in one workspace.",
-    description: "A full-stack tracker for job applications, research opportunities, and research projects.",
+    description: "A private full-stack workspace for job applications, research opportunities, your own research projects, interviews, contacts and deadlines.",
     tags: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL"],
     features: [
-      "Kanban boards, deadlines, and reminders for applications and research work",
-      "Status charts and monthly application trends calculated from the database",
+      "Kanban boards, bulk actions, deadlines and reminders for applications and research work",
+      "Research projects tracked from idea to publication, with venues and milestones",
+      "Interview hub with rounds, ratings and a searchable question bank",
+      "Analytics with conversion funnels, interview pass rates and source breakdowns",
+      "Calendar subscription link, JSON/CSV exports and self-service account deletion",
       "239 backend tests against PostgreSQL and Playwright end-to-end coverage",
     ],
     github: "https://github.com/roybipro/careerlab",
@@ -137,11 +181,11 @@ export const projects: PortfolioProject[] = [
 export const skills = [
   { category: "Programming", items: ["Python", "TypeScript", "JavaScript", "SQL", "C++"] },
   { category: "Frontend & mobile", items: ["Next.js", "React", "React Native", "Expo", "Tailwind CSS", "Streamlit"] },
-  { category: "Backend & data", items: ["FastAPI", "NestJS", "Node.js", "PostgreSQL", "SQLite", "Redis", "BullMQ", "SQLAlchemy", "Pandas"] },
+  { category: "Backend & data", items: ["FastAPI", "NestJS", "Node.js", "Express", "PostgreSQL", "pgvector", "Supabase", "SQLite", "Redis", "BullMQ", "SQLAlchemy", "Pandas"] },
   { category: "LLMs & retrieval", items: ["RAG", "FAISS", "Sentence embeddings", "Reranking", "LLM evaluation", "Ollama", "MCP servers"] },
   { category: "Machine learning & NLP", items: ["Scikit-learn", "Hugging Face Transformers", "PyTorch", "DistilBERT", "LSTM", "NLI"] },
   { category: "Modeling & analytics", items: ["SVR", "ARIMA", "Prophet", "Recharts", "Classification metrics"] },
-  { category: "Tools", items: ["Docker", "Git", "GitHub Actions", "GitHub Apps", "pytest", "Vitest", "Playwright"] },
+  { category: "Tools", items: ["Docker", "Git", "GitHub Actions", "GitHub Apps", "Chrome extensions", "Typst", "pytest", "Vitest", "Playwright"] },
 ];
 
 export const publications = [
