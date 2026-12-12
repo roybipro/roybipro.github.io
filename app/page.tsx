@@ -420,6 +420,11 @@ export default function Home() {
               <a href={publication.url} target="_blank" rel="noreferrer">{publication.linkLabel} <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" /></a>
             </article>)}
           </div>
+          <p className="publication-note">
+            Research profiles:
+            <a href="https://scholar.google.com/citations?user=2-tDnpEAAAAJ" target="_blank" rel="noreferrer">Google Scholar <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" /></a>
+            <a href="https://www.researchgate.net/profile/Bipro-Roy-2" target="_blank" rel="noreferrer">ResearchGate <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" /></a>
+          </p>
         </section>
 
         <section id="blog" aria-labelledby="blog-title" className="scroll-reveal">

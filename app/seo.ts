@@ -57,6 +57,8 @@ export const homeJsonLd = {
       ],
       sameAs: [
         "https://github.com/roybipro",
+        "https://scholar.google.com/citations?user=2-tDnpEAAAAJ",
+        "https://www.researchgate.net/profile/Bipro-Roy-2",
         "https://www.linkedin.com/in/roy-bipro/",
         "https://dev.to/roybipro",
         "https://www.instagram.com/bipro.raw/",

@@ -23,6 +23,8 @@ export function GET() {
     `- [Portfolio](${siteUrl}/): official website`,
     "- [GitHub](https://github.com/roybipro): source code for all projects",
     "- [LinkedIn](https://www.linkedin.com/in/roy-bipro/)",
+    "- [Google Scholar](https://scholar.google.com/citations?user=2-tDnpEAAAAJ)",
+    "- [ResearchGate](https://www.researchgate.net/profile/Bipro-Roy-2)",
     "- [Kaggle](https://www.kaggle.com/roybipro)",
     "- [Stack Overflow](https://stackoverflow.com/users/23432146/bipro-roy)",
     "- [DEV Community](https://dev.to/roybipro)",
