@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   icons: { icon: `${basePath}/images/favicon.png` },
   alternates: { canonical: "/" },
   authors: [{ name: personName, url: `${siteUrl}/` }],
+  verification: { google: "BAZsVLGM9XeXCXaAG-r71pFd-3uvqGt5JTy_oZBCtOc" },
   openGraph: {
     title,
     description: profileDescription,
